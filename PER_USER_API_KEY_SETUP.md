@@ -51,17 +51,15 @@ Add the Management API credentials to your `.env.local`:
 
 ```bash
 # Existing Auth0 configuration
-AUTH0_ISSUER_URL=https://dev-b6psakqdctan3n61.us.auth0.com
+AUTH0_ISSUER_URL=https://hitl.eu.auth0.com
 AUTH0_AUDIENCE=https://mcp.hitl.sh
-AUTH0_CLIENT_ID=Hg119LotTNdDHTz9GbNnLhmI0hUsg6Iw
-AUTH0_CLIENT_SECRET=M6iXOkmK-qVr5DktSNh3XNzk0nkDGRKdoD-ub7Vj3DfSpjDTkN6lA10Di7JQzWOI
+AUTH0_CLIENT_ID=YOUR_AUTH0_SPA_CLIENT_ID
+AUTH0_CLIENT_SECRET=your_client_secret
 
 # NEW: Management API credentials (add these)
 AUTH0_MANAGEMENT_CLIENT_ID=your_management_client_id_here
 AUTH0_MANAGEMENT_CLIENT_SECRET=your_management_client_secret_here
 
-# HITL API Key (fallback for users who haven't set their own)
-HITL_API_KEY=hitl_live_082befdbc0b3953a81fd47d4e4cf51e9819849577b91d72b
 ```
 
 Replace `your_management_client_id_here` and `your_management_client_secret_here` with the values you copied in Step 1.
@@ -131,11 +129,11 @@ pnpm dev
 
 ```bash
 curl --request POST \
-  --url 'https://dev-b6psakqdctan3n61.us.auth0.com/oauth/token' \
+  --url 'https://hitl.eu.auth0.com/oauth/token' \
   --header 'content-type: application/json' \
   --data '{
-    "client_id": "Hg119LotTNdDHTz9GbNnLhmI0hUsg6Iw",
-    "client_secret": "M6iXOkmK-qVr5DktSNh3XNzk0nkDGRKdoD-ub7Vj3DfSpjDTkN6lA10Di7JQzWOI",
+    "client_id": "YOUR_AUTH0_SPA_CLIENT_ID",
+    "client_secret": "YOUR_CLIENT_SECRET",
     "audience": "https://mcp.hitl.sh",
     "grant_type": "client_credentials"
   }'
@@ -170,11 +168,11 @@ Expected response:
 Get a new access token (the old one won't have the key):
 ```bash
 curl --request POST \
-  --url 'https://dev-b6psakqdctan3n61.us.auth0.com/oauth/token' \
+  --url 'https://hitl.eu.auth0.com/oauth/token' \
   --header 'content-type: application/json' \
   --data '{
-    "client_id": "Hg119LotTNdDHTz9GbNnLhmI0hUsg6Iw",
-    "client_secret": "M6iXOkmK-qVr5DktSNh3XNzk0nkDGRKdoD-ub7Vj3DfSpjDTkN6lA10Di7JQzWOI",
+    "client_id": "YOUR_AUTH0_SPA_CLIENT_ID",
+    "client_secret": "YOUR_CLIENT_SECRET",
     "audience": "https://mcp.hitl.sh",
     "grant_type": "client_credentials"
   }'
@@ -218,13 +216,12 @@ This should use the user's personal HITL API key! ✅
 2. Add all these variables:
 
 ```
-AUTH0_ISSUER_URL=https://dev-b6psakqdctan3n61.us.auth0.com
+AUTH0_ISSUER_URL=https://hitl.eu.auth0.com
 AUTH0_AUDIENCE=https://mcp.hitl.sh
-AUTH0_CLIENT_ID=Hg119LotTNdDHTz9GbNnLhmI0hUsg6Iw
-AUTH0_CLIENT_SECRET=M6iXOkmK-qVr5DktSNh3XNzk0nkDGRKdoD-ub7Vj3DfSpjDTkN6lA10Di7JQzWOI
+AUTH0_CLIENT_ID=YOUR_AUTH0_SPA_CLIENT_ID
+AUTH0_CLIENT_SECRET=your_client_secret
 AUTH0_MANAGEMENT_CLIENT_ID=your_management_client_id
 AUTH0_MANAGEMENT_CLIENT_SECRET=your_management_client_secret
-HITL_API_KEY=hitl_live_082befdbc0b3953a81fd47d4e4cf51e9819849577b91d72b
 ```
 
 3. Click **Save**
@@ -284,7 +281,7 @@ Vercel will automatically deploy.
        ↓
 ┌─────────────┐
 │ MCP Server  │──→ Extracts hitl_api_key from token
-└──────┬──────┘    Falls back to HITL_API_KEY env var
+└──────┬──────┘    No key saved: error with setup link
        │
        │ 3. Call HITL API
        ↓

@@ -1,13 +1,16 @@
 import { NextResponse } from 'next/server';
 
+import { auth0Audience, auth0Issuer, missingAuth0Config } from '@/lib/auth0-config';
+
 /**
  * Returns Auth0 configuration for client-side OAuth flows
  * This allows us to use environment variables without exposing secrets
  */
 export async function GET() {
-  return NextResponse.json({
-    issuerUrl: process.env.AUTH0_ISSUER_URL || 'https://dev-b6psakqdctan3n61.us.auth0.com',
-    clientId: process.env.AUTH0_CLIENT_ID || 'Hg119LotTNdDHTz9GbNnLhmI0hUsg6Iw',
-    audience: process.env.AUTH0_AUDIENCE || 'https://mcp.hitl.sh',
-  });
+  const issuerUrl = auth0Issuer();
+  const audience = auth0Audience();
+  const clientId = process.env.AUTH0_CLIENT_ID?.trim();
+  if (!issuerUrl || !audience || !clientId) return missingAuth0Config();
+
+  return NextResponse.json({ issuerUrl, clientId, audience });
 }

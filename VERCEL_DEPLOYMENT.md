@@ -14,12 +14,7 @@ Copy and paste these into Vercel (replace with your actual values):
 
 ### 1. HITL.sh Configuration
 
-```
-HITL_API_KEY
-```
-**Value**: `hitl_live_082befdbc0b3953a81fd47d4e4cf51e9819849577b91d72b`
-
-**Description**: Fallback HITL.sh API key (used when users haven't set their own)
+There is no shared `HITL_API_KEY` any more: each user saves their own key at `/setup-api-key`.
 
 ---
 
@@ -28,7 +23,7 @@ HITL_API_KEY
 ```
 AUTH0_ISSUER_URL
 ```
-**Value**: `https://dev-b6psakqdctan3n61.us.auth0.com`
+**Value**: `https://hitl.eu.auth0.com`
 
 **Description**: Your Auth0 tenant URL
 
@@ -48,7 +43,7 @@ AUTH0_AUDIENCE
 ```
 AUTH0_CLIENT_ID
 ```
-**Value**: `Hg119LotTNdDHTz9GbNnLhmI0hUsg6Iw`
+**Value**: `YOUR_AUTH0_SPA_CLIENT_ID`
 
 **Description**: Client ID for testing OAuth flows
 
@@ -57,7 +52,7 @@ AUTH0_CLIENT_ID
 ```
 AUTH0_CLIENT_SECRET
 ```
-**Value**: `M6iXOkmK-qVr5DktSNh3XNzk0nkDGRKdoD-ub7Vj3DfSpjDTkN6lA10Di7JQzWOI`
+**Value**: `YOUR_CLIENT_SECRET`
 
 **Description**: Client secret for testing OAuth flows
 
@@ -102,11 +97,10 @@ For each variable, copy the **Key** and **Value**:
 
 | Key | Value |
 |-----|-------|
-| `HITL_API_KEY` | `hitl_live_082befdbc0b3953a81fd47d4e4cf51e9819849577b91d72b` |
-| `AUTH0_ISSUER_URL` | `https://dev-b6psakqdctan3n61.us.auth0.com` |
+| `AUTH0_ISSUER_URL` | `https://hitl.eu.auth0.com` |
 | `AUTH0_AUDIENCE` | `https://mcp.hitl.sh` |
-| `AUTH0_CLIENT_ID` | `Hg119LotTNdDHTz9GbNnLhmI0hUsg6Iw` |
-| `AUTH0_CLIENT_SECRET` | `M6iXOkmK-qVr5DktSNh3XNzk0nkDGRKdoD-ub7Vj3DfSpjDTkN6lA10Di7JQzWOI` |
+| `AUTH0_CLIENT_ID` | `YOUR_AUTH0_SPA_CLIENT_ID` |
+| `AUTH0_CLIENT_SECRET` | `YOUR_CLIENT_SECRET` |
 | `AUTH0_MANAGEMENT_CLIENT_ID` | `An9QnOq9AvSwT83oqqkLJIqP3nC5mHt5` |
 | `AUTH0_MANAGEMENT_CLIENT_SECRET` | `gTZJxW5paGtfPs1f2jA6ylfgIhG6wzZG-ZfFe9o2La7m3IvmHQMhFQUN-86RhOvu` |
 
@@ -164,7 +158,7 @@ Expected response:
 ```json
 {
   "resource": "https://your-app.vercel.app/mcp",
-  "authorization_servers": ["https://dev-b6psakqdctan3n61.us.auth0.com"]
+  "authorization_servers": ["https://hitl.eu.auth0.com"]
 }
 ```
 

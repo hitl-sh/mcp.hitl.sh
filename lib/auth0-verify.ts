@@ -1,4 +1,5 @@
 import { jwtVerify, createRemoteJWKSet } from "jose";
+import { auth0Audience, auth0Issuer } from "@/lib/auth0-config";
 
 /**
  * Extended AuthInfo type that includes JWT claims and subject
@@ -32,8 +33,8 @@ export async function verifyAuth0Token(
   }
 
   try {
-    let issuerUrl = process.env.AUTH0_ISSUER_URL || "https://dev-b6psakqdctan3n61.us.auth0.com";
-    const audience = process.env.AUTH0_AUDIENCE || "https://mcp.hitl.sh";
+    let issuerUrl = auth0Issuer();
+    const audience = auth0Audience();
 
     if (!issuerUrl || !audience) {
       console.error("AUTH0_ISSUER_URL and AUTH0_AUDIENCE must be set");
