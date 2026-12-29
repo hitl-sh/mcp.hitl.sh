@@ -42,7 +42,7 @@ The `/mcp` route is the main MCP server endpoint. It uses:
 
 - **Authentication Flow**: Auth0 OAuth via the `withMcpAuth` wrapper and `verifyAuth0Token`
   - The per-user HITL key comes from the `https://mcp.hitl.sh/hitl_api_key` (or `hitl_api_key`) token claim
-  - Falls back to the shared `HITL_API_KEY` env var when the user has no key
+  - No shared fallback key: a user with no saved key gets an error pointing at `/setup-api-key`
   - AsyncLocalStorage used to propagate auth context to tool handlers
 
 - **Tool Registration**: Tools registered with `registerHitlTools` from `@hitl-sh/core/mcp-tools`

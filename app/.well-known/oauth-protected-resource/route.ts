@@ -4,11 +4,16 @@ import {
 } from "mcp-handler";
 import { NextRequest } from "next/server";
 
+import { auth0Issuer, missingAuth0Config } from "@/lib/auth0-config";
+
 /**
  * OAuth Protected Resource Metadata endpoint
  * Dynamically generates the resource URL based on the request
  */
 function handler(req: NextRequest) {
+  const issuer = auth0Issuer();
+  if (!issuer) return missingAuth0Config();
+
   // Get the host from the request headers
   const host = req.headers.get('host');
   const protocol = req.headers.get('x-forwarded-proto') ||
@@ -19,9 +24,7 @@ function handler(req: NextRequest) {
 
   // Generate the metadata
   const metadata = generateProtectedResourceMetadata({
-    authServerUrls: [
-      process.env.AUTH0_ISSUER_URL || "https://dev-b6psakqdctan3n61.us.auth0.com",
-    ],
+    authServerUrls: [issuer],
     resourceUrl: resourceUrl,
   });
 

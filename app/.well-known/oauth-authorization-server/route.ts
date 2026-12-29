@@ -1,25 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+import { auth0Issuer, missingAuth0Config } from '@/lib/auth0-config';
+
 /**
- * OAuth 2.0 Authorization Server Metadata endpoint (RFC 8authorization_endpoint514)
+ * OAuth 2.0 Authorization Server Metadata endpoint (RFC 8414)
  *
  * This provides metadata about the OAuth authorization server.
  * Required for ChatGPT and other OAuth clients to discover configuration.
  */
 export async function GET(req: NextRequest) {
-  const host = req.headers.get('host');
-  const protocol = req.headers.get('x-forwarded-proto') ||
-                   (host?.includes('localhost') ? 'http' : 'https');
-
-  const issuer = process.env.AUTH0_ISSUER_URL || "https://dev-b6psakqdctan3n61.us.auth0.com";
+  const issuer = auth0Issuer();
+  if (!issuer) return missingAuth0Config();
 
   // OAuth Authorization Server Metadata
   const metadata = {
-    issuer: issuer,
+    issuer: `${issuer}/`,
     authorization_endpoint: `${issuer}/authorize`,
     token_endpoint: `${issuer}/oauth/token`,
     userinfo_endpoint: `${issuer}/userinfo`,
     jwks_uri: `${issuer}/.well-known/jwks.json`,
+    // Dynamic Client Registration, used by Claude Code, Codex and other MCP clients
+    registration_endpoint: `${issuer}/oidc/register`,
 
     // Supported features
     response_types_supported: ["code"],

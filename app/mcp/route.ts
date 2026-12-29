@@ -29,28 +29,19 @@ function createClient(extra: ToolExtra): HitlClient {
     (authInfo?.claims?.["https://mcp.hitl.sh/hitl_api_key"] as string | undefined) ||
     (authInfo?.claims?.hitl_api_key as string | undefined);
 
+  // No shared fallback key: anyone can sign up with the Auth0 tenant, so a shared
+  // key would let any signed-in stranger act as that key's HITL account.
   if (!hitlApiKey) {
-    // No personal key - check for shared fallback
-    hitlApiKey = process.env.HITL_API_KEY;
-
-    if (!hitlApiKey) {
-      // NO KEY AT ALL - show helpful error with setup instructions
-      throw new Error(
-        "⚠️ HITL API Key Required\n\n" +
-        "Please add your HITL.sh API key to use this service:\n\n" +
-        "1. Visit: https://mcp.hitl.sh/setup-api-key\n" +
-        "2. Log in with your ChatGPT credentials\n" +
-        "3. Enter your HITL API key\n" +
-        "4. Reconnect in ChatGPT\n\n" +
-        "Get your API key at: https://my.hitl.sh/dashboard"
-      );
-    }
-
-    // Using shared fallback key
-    console.log("Using shared HITL_API_KEY from environment (user has no personal key)");
-  } else {
-    // Using user's personal key
-    console.log("Using user's personal HITL API key from OAuth claims");
+    throw new Error(
+      "⚠️ HITL API Key Required\n\n" +
+      "Please add your HITL.sh API key to use this service:\n\n" +
+      "1. Visit: https://mcp.hitl.sh/setup-api-key\n" +
+      "2. Sign in with the same account you used to connect\n" +
+      "3. Enter your HITL API key\n" +
+      "4. Reconnect your MCP client (Claude, ChatGPT, Codex...)\n\n" +
+      "Get your API key at: https://my.hitl.sh/api-keys\n" +
+      "Or skip OAuth: connect to https://mcp.hitl.sh/mcp-simple with your key as the Bearer token."
+    );
   }
 
   return new HitlClient(hitlApiKey, {

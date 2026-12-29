@@ -13,7 +13,7 @@ This guide shows you how to connect the HITL.sh MCP server to OpenAI's Agent Bui
 3. Navigate to **Dashboard** → **API Keys**
 4. Copy your API key (starts with `hitl_live_` or `hitl_test_`)
 
-Example: `hitl_live_082befdbc0b3953a81fd47d4e4cf51e9819849577b91d72b`
+Example: `hitl_live_YOUR_KEY`
 
 ---
 
